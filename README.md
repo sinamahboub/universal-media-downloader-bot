@@ -104,67 +104,67 @@ python -m bot.main
 ## Project Structure
 
 ```
-downloader-bot/
-+-- bot/
-¦   +-- __init__.py
-¦   +-- main.py                 # Application entry point
-¦   +-- downloader/             # Platform-specific download implementations
-¦   ¦   +-- __init__.py
-¦   ¦   +-- base.py
-¦   ¦   +-- factory.py
-¦   ¦   +-- youtube.py
-¦   ¦   +-- soundcloud.py
-¦   ¦   +-- instagram.py
-¦   +-- handlers/               # Telegram update handlers
-¦   ¦   +-- __init__.py
-¦   ¦   +-- callback.py
-¦   ¦   +-- message.py
-¦   +-- keyboards/              # Inline keyboard builders
-¦   ¦   +-- __init__.py
-¦   ¦   +-- inline.py
-¦   ¦   +-- layouts.py
-¦   +-- middlewares/             # Telegram middlewares
-¦   ¦   +-- __init__.py
-¦   ¦   +-- auth.py
-¦   ¦   +-- rate_limit.py
-¦   +-- services/               # Business logic services
-¦       +-- __init__.py
-¦       +-- media_service.py
-¦       +-- url_parser.py
-+-- core/
-¦   +-- __init__.py
-¦   +-- config.py               # Pydantic configuration management
-¦   +-- exceptions.py           # Centralized exception hierarchy
-¦   +-- logger.py               # Structured JSON logging
-+-- data/
-¦   +-- storage/
-¦       +-- temp/               # Temporary download storage
-+-- infrastructure/
-¦   +-- __init__.py
-¦   +-- cache.py                # In-memory caching
-¦   +-- lock.py                 # Single-instance file lock
-¦   +-- queue.py                # Async job queue system
-¦   +-- storage.py              # File lifecycle management
-+-- tests/
-¦   +-- __init__.py
-¦   +-- conftest.py             # Fake token + temp storage for tests
-¦   +-- integration/
-¦   ¦   +-- __init__.py
-¦   +-- unit/
-¦       +-- __init__.py
-¦       +-- test_config.py
-¦       +-- test_exceptions.py
-¦       +-- test_main.py
-¦       +-- test_media_service.py
-¦       +-- test_quality.py
-¦       +-- test_queue.py
-¦       +-- test_url_parser.py
-+-- .env.example                # Environment template
-+-- .gitignore                  # Git ignore rules
-+-- LICENSE                     # Proprietary license
-+-- README.md                   # This file
-+-- pyproject.toml              # Modern Python packaging configuration
-+-- requirements.txt            # Pinned dependencies
+universal-media-downloader-bot/
+├── bot/
+│   ├── __init__.py
+│   ├── main.py                 # Application entry point
+│   ├── downloader/             # Platform-specific download implementations
+│   │   ├── __init__.py
+│   │   ├── base.py
+│   │   ├── factory.py
+│   │   ├── youtube.py
+│   │   ├── soundcloud.py
+│   │   └── instagram.py
+│   ├── handlers/               # Telegram update handlers
+│   │   ├── __init__.py
+│   │   ├── callback.py
+│   │   └── message.py
+│   ├── keyboards/              # Inline keyboard builders
+│   │   ├── __init__.py
+│   │   ├── inline.py
+│   │   └── layouts.py
+│   ├── middlewares/            # Telegram middlewares
+│   │   ├── __init__.py
+│   │   ├── auth.py
+│   │   └── rate_limit.py
+│   └── services/               # Business logic services
+│       ├── __init__.py
+│       ├── media_service.py
+│       └── url_parser.py
+├── core/
+│   ├── __init__.py
+│   ├── config.py               # Pydantic configuration management
+│   ├── exceptions.py           # Centralized exception hierarchy
+│   └── logger.py               # Structured JSON logging
+├── data/
+│   └── storage/                # Temporary downloads (created at runtime)
+│       └── .gitkeep
+├── infrastructure/
+│   ├── __init__.py
+│   ├── cache.py                # In-memory caching
+│   ├── lock.py                 # Single-instance file lock
+│   ├── queue.py                # Async job queue system
+│   └── storage.py              # File lifecycle management
+├── tests/
+│   ├── __init__.py
+│   ├── conftest.py             # Fake token + temp storage for tests
+│   ├── integration/
+│   │   └── __init__.py
+│   └── unit/
+│       ├── __init__.py
+│       ├── test_config.py
+│       ├── test_exceptions.py
+│       ├── test_main.py
+│       ├── test_media_service.py
+│       ├── test_quality.py
+│       ├── test_queue.py
+│       └── test_url_parser.py
+├── .env.example                # Environment template
+├── .gitignore                  # Git ignore rules
+├── LICENSE                     # Proprietary license
+├── README.md                   # This file
+├── pyproject.toml              # Modern Python packaging configuration
+└── requirements.txt            # Pinned dependencies
 ```
 
 ## Deployment
